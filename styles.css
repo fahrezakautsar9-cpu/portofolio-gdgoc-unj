@@ -681,3 +681,16 @@ body {
   .portrait-card figcaption b { color: #18273a; }
   .portrait-card figcaption span { color: #455466; }
 }
+
+/* Fold polish: compact portrait + tighter proof rows */
+.portrait-frame { aspect-ratio: 4 / 3.45; max-height: 300px; margin-inline: auto; width: 100%; }
+.portrait-frame img { object-position: 50% 12%; }
+.portrait-card { margin-bottom: 14px; }
+.portrait-card figcaption { margin-top: 10px; }
+.portrait-card figcaption b { white-space: nowrap; }
+.portrait-card figcaption span { font-size: .52rem; }
+.proof-panel .proof-item { padding-block: 13px; }
+.proof-panel .proof-foot { margin-top: 10px; }
+@media (max-width: 850px) {
+  .portrait-frame { max-height: none; aspect-ratio: 4 / 4; }
+}
