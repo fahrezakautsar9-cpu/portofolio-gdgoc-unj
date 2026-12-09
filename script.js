@@ -54,4 +54,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mainNav.classList.c
 const skip=document.createElement('a');skip.href='#top';skip.textContent='Skip to content';skip.className='skip-link';document.body.prepend(skip);
 const sections=[...mainNav.querySelectorAll('a')].map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 // Separate observers work in all evergreen browsers.
-const sectionObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){mainNav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}},{rootMargin:'-15% 0px -55% 0px'});sections.forEach(s=>sectionObserver.observe(s));\n
+const sectionObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){mainNav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}},{rootMargin:'-15% 0px -55% 0px'});sections.forEach(s=>sectionObserver.observe(s));
