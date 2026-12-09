@@ -42,3 +42,16 @@ copyBtn?.addEventListener("click", async () => {
   }, 2200);
   showToast(copied ? "Email copied: " + email : email);
 });
+
+/* Workspace navigation 2026-12-07 */
+
+const mainNav=document.querySelector('.nav nav');
+mainNav.id='portfolio-navigation';
+const menu=document.createElement('button');menu.type='button';menu.className='nav-toggle';menu.textContent='Menu';menu.setAttribute('aria-controls',mainNav.id);menu.setAttribute('aria-expanded','false');mainNav.before(menu);
+menu.onclick=()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',open);mainNav.classList.toggle('mobile-open',open);};
+mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');mainNav.classList.remove('mobile-open');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mainNav.classList.contains('mobile-open')){menu.click();menu.focus();}});
+const skip=document.createElement('a');skip.href='#top';skip.textContent='Skip to content';skip.className='skip-link';document.body.prepend(skip);
+const sections=[...mainNav.querySelectorAll('a')].map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+// Separate observers work in all evergreen browsers.
+const sectionObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){mainNav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}},{rootMargin:'-15% 0px -55% 0px'});sections.forEach(s=>sectionObserver.observe(s));\n
